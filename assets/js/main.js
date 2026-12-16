@@ -1,35 +1,44 @@
-// assets/js/main.js
+(() => {
+  const menu = document.querySelector('#menu')
+  const nav = document.querySelector('#navigation')
+  const buttons = document.querySelectorAll('.lang button')
+  const labels = [...document.querySelectorAll('[data-en]')].map(el => ({ el, es: el.textContent, en: el.dataset.en }))
+  const meta = document.querySelector('meta[name=description]')
+  const originalMeta = meta.content
 
-document.addEventListener('DOMContentLoaded', function () {
-
-    // Funcionalidad del Menú Móvil
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-    const header = document.querySelector('header'); // Necesitamos el header para calcular la altura
-
-    if (menuToggle && navLinks && header) {
-        // Ajustar la posición 'top' del menú desplegable dinámicamente
-        const headerHeight = header.offsetHeight;
-        navLinks.style.top = `${headerHeight}px`;
-
-        menuToggle.addEventListener('click', function () {
-            navLinks.classList.toggle('active'); // Añade o quita la clase 'active'
-        });
-
-        // Cerrar menú al hacer clic en un enlace
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                }
-            });
-        });
-
-        // Recalcular altura del header si la ventana cambia de tamaño (poco probable pero seguro)
-        window.addEventListener('resize', () => {
-            const currentHeaderHeight = header.offsetHeight;
-            navLinks.style.top = `${currentHeaderHeight}px`;
-        });
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open))
+    nav.classList.toggle('open', open)
+  }
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')))
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) setMenu(false)
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false)
+      menu.focus()
     }
+  })
+  matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false))
 
-}); 
+  function setLanguage(lang) {
+    const english = lang === 'en'
+    document.documentElement.lang = lang
+    document.title = 'Benjamín Domenech — ' + (english ? 'Software development' : 'Desarrollo de software')
+    meta.content = english ? 'Benjamín Domenech Ávila. Backend engineering and AI integrations in Santiago, Chile.' : originalMeta
+    labels.forEach(item => { item.el.textContent = item[lang] })
+    buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.lang === lang)))
+    menu.setAttribute('aria-label', english ? 'Menu' : 'Menú')
+    nav.setAttribute('aria-label', english ? 'Main' : 'Principal')
+    document.querySelector('.lang').setAttribute('aria-label', english ? 'Language' : 'Idioma')
+    document.dispatchEvent(new Event('locale'))
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    setLanguage(btn.lang)
+    try { localStorage.setItem('preferredLanguage', btn.lang) } catch { /* Optional preference */ }
+  }))
+  let lang
+  try { lang = localStorage.getItem('preferredLanguage') } catch { /* Storage can be disabled */ }
+  setLanguage(lang === 'en' ? 'en' : 'es')
+})()

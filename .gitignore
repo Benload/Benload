@@ -1,0 +1,14 @@
+# Private application material and generated files
+/output/
+/tmp/
+/assets/files/
+*.pdf
+*.tex
+*.zip
+*.log
+.env
+.env.*
+.DS_Store
+node_modules/
+# The retired site assets are kept locally only.
+/assets/img/
