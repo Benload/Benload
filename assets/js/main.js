@@ -25,7 +25,7 @@
   function setLanguage(lang) {
     const english = lang === 'en'
     document.documentElement.lang = lang
-    document.title = 'Benjamín Domenech — ' + (english ? 'Software development' : 'Desarrollo de software')
+    document.title = 'Benjamín Domenech | ' + (english ? 'Software development' : 'Desarrollo de software')
     meta.content = english ? 'Benjamín Domenech Ávila. Backend engineering and AI integrations in Santiago, Chile.' : originalMeta
     labels.forEach(item => { item.el.textContent = item[lang] })
     buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.lang === lang)))

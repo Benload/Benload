@@ -16,6 +16,6 @@ I'm looking for a full-time or part-time software engineering internship.
 
 ## Tools I work with
 
-- **Backend** — TypeScript, Node.js, NestJS, Python, FastAPI
-- **Data and infrastructure** — PostgreSQL, Redis, AWS Lambda, Docker
-- **Interfaces and testing** — React, React Native, Vitest, GitHub Actions
+- **Backend** · TypeScript, Node.js, NestJS, Python, FastAPI
+- **Data and infrastructure** · PostgreSQL, Redis, AWS Lambda, Docker
+- **Interfaces and testing** · React, React Native, Vitest, GitHub Actions
