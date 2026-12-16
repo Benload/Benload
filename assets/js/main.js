@@ -32,7 +32,6 @@
     menu.setAttribute('aria-label', english ? 'Menu' : 'Menú')
     nav.setAttribute('aria-label', english ? 'Main' : 'Principal')
     document.querySelector('.lang').setAttribute('aria-label', english ? 'Language' : 'Idioma')
-    document.dispatchEvent(new Event('locale'))
   }
   buttons.forEach(btn => btn.addEventListener('click', () => {
     setLanguage(btn.lang)

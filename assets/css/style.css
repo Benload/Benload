@@ -19,7 +19,7 @@
   scroll-behavior: smooth;
 }
 * {box-sizing: border-box}
-body, h1, h2, h3, h4, p, dl, dd, figure {margin: 0}
+body, h1, h2, h3, h4, p, dl, dd {margin: 0}
 ::selection {background: #cddaff; color: #152050}
 a {color: inherit; text-decoration: none}
 button {font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer}
@@ -31,8 +31,8 @@ svg {display: block; width: 20px; height: 20px; fill: none; stroke: currentColor
 .skip:focus {top: 10px}
 .wrap {width: min(1180px, 87%); margin-inline: auto}
 header {position: relative; z-index: 5}
-.bar, nav, .brand, .actions, .contact-link, .lang, .links, .links a, .status, figcaption, .controls, .section-top, .text-link, .project-head, .stack, .footline, .footline a, .role {display: flex; align-items: center}
-.bar, .section-top, figcaption, .footline, .role {justify-content: space-between}
+.bar, nav, .brand, .actions, .contact-link, .lang, .links, .links a, .status, .section-top, .text-link, .project-head, .stack, .footline, .footline a, .role {display: flex; align-items: center}
+.bar, .section-top, .footline, .role {justify-content: space-between}
 .bar {min-height: 88px; font-size: .94rem; font-weight: 560; border-bottom: 1px solid var(--rule)}
 .brand {gap: 10px; font-size: 1.48rem; font-weight: 790; letter-spacing: -.065em}
 .brand img {display:block}
@@ -48,36 +48,20 @@ nav a:hover, .text-link:hover, .secondary:hover, .lang button:hover {color: var(
 .contact-link svg {width: 16px}
 .contact-link:hover {border-color:var(--ink); color: #fff; background: var(--ink)}
 #menu, .mobile-contact {display: none}
-.hero {display: grid; align-items: center; grid-template-columns: 1.04fr 1fr; gap: 4%; padding-block: clamp(56px,5.6vw,86px) clamp(60px,6vw,92px)}
-.status, .stack, figcaption {font: 500 .79rem/1.5 var(--mono); letter-spacing: .01em}
+.hero {display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 6%; padding-block: clamp(56px,5.6vw,86px) clamp(60px,6vw,92px)}
+.status, .stack {font: 500 .79rem/1.5 var(--mono); letter-spacing: .01em}
 .status {gap: 12px; margin-bottom: 28px}
 .status i {width: 9px; height: 9px; border-radius: 50%; background: #138762; box-shadow: 0 0 0 4px #13876218; margin-left:4px}
-h1 {font-weight: 670; font-size: clamp(4rem,7.65vw,6.58rem); letter-spacing: -.085em; line-height:.97; margin-left: -.055em}
+h1 {font-weight: 670; font-size: clamp(4rem,7.65vw,6.58rem); letter-spacing: -.065em; line-height:1; margin-left: -.055em}
 h1 span, .text-link {color:var(--blue)}
-.intro p {max-width: 27em; font-size: clamp(1.04rem,1.45vw,1.24rem); line-height: 1.58; letter-spacing:-.018em; color: var(--muted); margin-top: 26px}
+.intro p {max-width: 27em; font-size: clamp(1.04rem,1.45vw,1.24rem); line-height: 1.58; letter-spacing:-.018em; color: var(--muted); text-wrap: pretty}
 .links {gap: 26px; margin-top:32px; flex-wrap: wrap}
 .links a, .text-link {gap: 9px; font-weight: 600; letter-spacing:-.02em}
 .links .primary {border-radius: 10px; color: #fff; background: var(--blue); padding: 14px 21px; gap: 20px}
 .primary:hover {background: #1235cc}
 .primary svg {width: 18px}
 .small {width: 14px}
-.art {min-width: 0; align-self: center; color: var(--blue)}
-.plot {aspect-ratio: 1.18; position: relative; isolation: isolate}
-.plot::before {content:""; position:absolute; inset:0; background: radial-gradient(#244df538 .9px,transparent 1px) center/19px 19px; mask-image: radial-gradient(ellipse,#000 25%,#0009 74%,transparent 98%); z-index:-1}
-canvas {display: block; width:100%; height:100%; position:absolute; inset:0}
-.cross {position:absolute; width:13px; height:13px; opacity:.46; background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
-.cross:nth-of-type(1) {top:0; left:0}
-.cross:nth-of-type(2) {top:0; right:0}
-.cross:nth-of-type(3) {bottom:0; left:0}
-.cross:nth-of-type(4) {bottom:0; right:0}
-figcaption {padding:12px 0 0; color:var(--muted); font-size:.75rem}
-figcaption b {color:var(--blue)}
-#curve-name {margin-left: 15px}
-.controls {gap: 6px}
-.controls button {display:grid;place-items:center; border:1px solid var(--rule);color:var(--ink); border-radius:50%;width:38px;height:38px}
-.controls button:hover {color:var(--blue); border-color:currentColor}
-.controls svg {width: 17px}
-#prev svg, .footline svg {transform:rotate(180deg)}
+.footline svg {transform:rotate(180deg)}
 .section {padding:clamp(42px,4vw,64px) 0 clamp(62px,6vw,94px); border-top:1px solid var(--rule)}
 h2 {font-size:clamp(2rem,3.4vw,3rem);letter-spacing:-.065em;font-weight:650; line-height:1.12}
 .section-top {margin-bottom:32px; gap: 16px; flex-wrap:wrap; align-items:baseline}
@@ -125,7 +109,7 @@ footer .links svg, .footline svg {width:16px}
 @media (max-width: 920px) {
   .wrap {width:90%}
   .bar {min-height:74px}
-  .hero {gap:4%;grid-template-columns:1.16fr 1fr}
+  .hero {gap:4%}
   h1 {font-size:8.1vw}
   .actions, nav {gap:18px}
   .intro p {font-size:1rem}
@@ -146,15 +130,12 @@ footer .links svg, .footline svg {width:16px}
   nav {display:none;position:absolute;left:0;right:0;top:100%;padding:12px 5% 24px;background:var(--paper);box-shadow:0 15px 18px #14192b0b;flex-direction:column;gap:0;align-items:flex-start}
   nav.open {display:flex}
   .hero,.split {grid-template-columns:minmax(0,1fr);gap:32px}
-  .hero {padding-block:48px 38px}
+  .hero {padding-block:48px; gap:22px}
   h1 {font-size:clamp(3.4rem,15.4vw,5.4rem)}
-  .intro p {margin-top:20px; max-width:32em}
+  .intro p {max-width:32em}
   .status {margin-bottom:22px; font-size:.76rem}
   .links {margin-top:24px;gap:22px}
   .links a {font-size:.94rem}
-  .art {width:min(100%,430px);margin:auto}
-  .plot {aspect-ratio:1.39}
-  .controls button {width:42px;height:42px}
   .projects {gap:16px}
   .section-top {margin-bottom:24px}
   .project {padding:23px}
